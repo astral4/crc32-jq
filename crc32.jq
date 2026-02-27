@@ -14,7 +14,7 @@ def bxor(a; b):
 
 # build the 256-entry CRC-32 LUT
 # compute LUT[i] by starting with v = i, then doing 8 rounds of
-# v = (v & 1 ? (v >> 1) xor 0x82f63b78 : v >> 1)
+# v = (v & 1 ? (v >> 1) ^ 0x82f63b78 : v >> 1)
 def crc32_lut:
   [ range(256) |
     reduce range(8) as $_ (.;
